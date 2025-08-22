@@ -1,0 +1,28 @@
+#%RAML 1.0 DataType
+type: object
+properties:
+  products:
+    type: array
+    items:
+      type: object
+      properties:
+        itemName:
+          type: string
+          required: true
+          example: "Laptop"
+        price:
+          type: number
+          required: true
+          example: 1200.50
+        stockLeft:
+          type: integer
+          required: true
+          example: 10
+        rating:
+          type: number
+          required: true
+          example: 4.5
+        category:
+          type: string
+          required: true
+          example: "Electronics"

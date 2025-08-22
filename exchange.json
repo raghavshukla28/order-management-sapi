@@ -1,0 +1,13 @@
+{
+  "main": "order-mgmt-sapi.raml",
+  "name": "order-mgmt-sapi",
+  "groupId": "ce235d46-115c-497c-b0e2-474afd80f5e9",
+  "assetId": "order-mgmt-sapi",
+  "version": "1.0.0",
+  "classifier": "raml",
+  "tags": [],
+  "descriptorVersion": "1.0.0",
+  "organizationId": "ce235d46-115c-497c-b0e2-474afd80f5e9",
+  "apiVersion": "v1",
+  "originalFormatVersion": "1.0"
+}

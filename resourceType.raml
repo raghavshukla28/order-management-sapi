@@ -1,0 +1,50 @@
+#%RAML 1.0 ResourceType
+
+post?:
+  body:
+      type: <<postBodyDT>>
+      example: <<postBodyExample>>
+  responses:
+    201:
+      body:
+          type: <<postResponseDT>>
+          example: <<postResponseExample>>
+
+get?:
+  responses:
+    200:
+      body:
+        type: <<getResponseDT>>
+        example: <<getResponseExample>>
+
+put?:
+  body:
+    application/json:
+      type: <<putBodyDT>>
+      example: <<putBodyExample>>
+  responses:
+    200:
+      body:
+        application/json:
+          type: <<putResponseDT>>
+          example: <<putResponseExample>>
+
+patch?:
+  body:
+    application/json:
+      type: <<patchBodyDT>>
+      example: <<patchBodyExample>>
+  responses:
+    200:
+      body:
+        application/json:
+          type: <<patchResponseDT>>
+          example: <<patchResponseExample>>
+
+delete?:
+  responses:
+    200:
+      body:
+        application/json:
+          type: <<deleteResponseDT>>
+          example: <<deleteResponseExample>>

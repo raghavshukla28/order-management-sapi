@@ -1,0 +1,166 @@
+#%RAML 1.0
+title: ORDER MANAGEMENT SYSTEM API - System Layer
+description: This API is responsible for handling all order, customer, and product catalog transactions directly with the Oracle database.
+protocols: [HTTP]
+mediaType:
+  - application/json
+version: v1
+securedBy: [basicAuth]
+
+# DataTypes
+types:
+  # Customers
+  CustomerPostRequest: !include dataTypes/requestDataType/customers/post.raml
+  CustomerPostResponse: !include dataTypes/responseDataType/customers/post.raml
+  
+  # Orders
+  OrderPostRequest: !include dataTypes/requestDataType/orders/post.raml
+  OrderPatchRequest: !include dataTypes/requestDataType/orders/patch.raml
+  OrderPostResponse: !include dataTypes/responseDataType/orders/post.raml
+  OrderGetResponse: !include dataTypes/responseDataType/orders/get.raml
+  OrderPatchResponse: !include dataTypes/responseDataType/orders/patch.raml
+  OrderDeleteResponse: !include dataTypes/responseDataType/orders/delete.raml
+  
+  # Product Catalog
+  ProductCatalogGetResponse: !include dataTypes/responseDataType/productCatalog/get.raml
+  ProductCatalogPatchRequest: !include dataTypes/requestDataType/productCatalog/patch.raml
+  ProductCatalogPatchResponse: !include dataTypes/responseDataType/productCatalog/patch.raml
+
+  # Other
+  HealthCheckGetResponse: !include dataTypes/responseDataType/healthCheck.raml
+  GenericError: !include dataTypes/error/error.raml
+
+# SecurityScheme
+securitySchemes:
+  basicAuth: !include securitySchemes/basicAuth.raml
+
+# ResourceType
+resourceTypes:
+  resourceType: !include resourceTypes/resourceType.raml
+  
+# Traits
+traits:
+  errorHandling: !include traits/errorHandling.raml
+
+
+# Resources
+/healthCheck:
+  is: [errorHandling]
+  type:
+    resourceType:
+      getResponseDT: HealthCheckGetResponse
+      getResponseExample: !include examples/responseExamples/healthCheck.raml
+  get:
+    description: "This resource checks the status of the API."
+    
+/customers:
+  securedBy: [basicAuth]
+  is: [errorHandling]
+  type:
+    resourceType:
+      postBodyDT: CustomerPostRequest
+      postBodyExample: !include examples/requestExamples/customers/post.raml
+      postResponseDT: CustomerPostResponse
+      postResponseExample: !include examples/responseExamples/customers/post.raml
+  post:
+    description: "Create a new customer."
+
+  /{email}:
+    uriParameters:
+      email:
+        description: Unique identifier for the customer
+        type: string
+        required: true
+        example: "john.doe@example.com"
+    securedBy: [basicAuth]
+    is: [errorHandling]
+    type:
+      resourceType:
+        getResponseDT: CustomerPostResponse
+        getResponseExample: !include examples/responseExamples/customers/post.raml
+    get:
+      description: "Fetch a specific customer by email."
+
+
+/orders:
+  securedBy: [basicAuth]
+  is: [errorHandling]
+  type:
+    resourceType:
+      postBodyDT: OrderPostRequest
+      postBodyExample: !include examples/requestExamples/orders/post.raml
+      postResponseDT: OrderPostResponse
+      postResponseExample: !include examples/responseExamples/orders/post.raml
+  post:
+    description: "Create a new order."
+
+  /{orderId}:
+    uriParameters:
+      orderId:
+        description: Unique identifier for the order
+        type: string
+        required: true
+        example: "ORD12345"
+    securedBy: [basicAuth]
+    is: [errorHandling]
+    type:
+      resourceType:
+        getResponseDT: OrderGetResponse
+        getResponseExample: !include examples/responseExamples/orders/get.raml
+        patchBodyDT: OrderPatchRequest
+        patchBodyExample: !include examples/requestExamples/orders/patch.raml
+        patchResponseDT: OrderPatchResponse
+        patchResponseExample: !include examples/responseExamples/orders/patch.raml
+        deleteResponseDT: OrderDeleteResponse
+        deleteResponseExample: !include examples/responseExamples/orders/delete.raml
+    get:
+      description: "Fetch a specific order by ID."
+    patch:
+      description: "Update an existing order by ID."
+    delete:
+      description: "Delete an order by ID."
+
+  /{email}:
+    uriParameters:
+      email:
+        description: Unique identifier for the customer
+        type: string
+        required: true
+        example: "john.doe@example.com"
+    securedBy: [basicAuth]
+    is: [errorHandling]
+    type:
+      resourceType:
+        getResponseDT: OrderGetResponse
+        getResponseExample: !include examples/responseExamples/orders/get.raml
+    get:
+      description: "Fetch all orders for a specific customer by email."
+
+
+/productCatalog:
+  securedBy: [basicAuth]
+  is: [errorHandling]
+  type:
+    resourceType:
+      getResponseDT: ProductCatalogGetResponse
+      getResponseExample: !include examples/responseExamples/productCatalog/get.raml
+  get:
+    description: "Fetch all products in the catalog."
+
+  /{itemId}:
+    uriParameters:
+      itemId:
+        description: Unique identifier for the product
+        type: string
+        required: true
+        example: "ORD123"
+    securedBy: [basicAuth]
+    is: [errorHandling]
+    type:
+      resourceType:
+        patchBodyDT: ProductCatalogPatchRequest
+        patchBodyExample: !include examples/requestExamples/productCatalog/patch.raml
+        patchResponseDT: ProductCatalogPatchResponse
+        patchResponseExample: !include examples/responseExamples/productCatalog/patch.raml
+    patch:
+      description: "Update product details (e.g., stock count) by item ID."
